@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิชาการพัฒนาเว็บไซต์ยุคใหม่ | Modern Web Development Course</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2 family=Inter:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-nav {
+            background-color: rgba(15, 23, 42, 0.85);
+        }
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .text-gradient-emerald {
+            background: linear-gradient(135deg, #a7f3d0 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-indigo {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Hide scrollbars for playground editor */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- Navigation Bar -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center">
+                        <i class="fa-solid fa-code text-xl sm:text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">WebDev ACADEMY</span>
+                        <span class="text-xs block text-slate-500 dark:text-slate-400 font-medium">หลักสูตรวิศวกรรมและการพัฒนาเว็บไซต์</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden xl:flex items-center space-x-1">
+                    <a href="#hero" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">หน้าแรก</a>
+                    <a href="#syllabus" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">โครงสร้างวิชา</a>
+                    <a href="#architecture" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">สถาปัตยกรรม</a>
+                    <a href="#game" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">เกมทายเลเยอร์</a>
+                    <a href="#playground" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">กระดานรันโค้ด</a>
+                    <a href="#pathfinder" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">จัดสแต็กเว็บ</a>
+                    <a href="#quiz" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">แบบทดสอบ</a>
+                    <a href="#scheduler" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">จองคิวที่ปรึกษา</a>
+                    <a href="#developer" class="px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">ผู้จัดทำ</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <!-- Theme Toggle Button -->
+                    <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 transition-colors" aria-label="Toggle Dark Mode">
+                        <i id="themeToggleIcon" class="fa-solid fa-moon text-lg"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="xl:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 transition-colors" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all duration-300">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">หน้าแรก</a>
+                <a href="#syllabus" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">โครงสร้างวิชา</a>
+                <a href="#architecture" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">สถาปัตยกรรม</a>
+                <a href="#game" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">เกมทายเลเยอร์</a>
+                <a href="#playground" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">กระดานรันโค้ด</a>
+                <a href="#pathfinder" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">จัดสแต็กเว็บ</a>
+                <a href="#quiz" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">แบบทดสอบ</a>
+                <a href="#scheduler" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">จองคิวที่ปรึกษา</a>
+                <a href="#developer" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">ผู้จัดทำ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden relative">
+        <div class="absolute top-1/4 left-1/10 w-72 h-72 bg-emerald-400/10 dark:bg-emerald-500/5 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-1/3 right-1/10 w-96 h-96 bg-brand-400/10 dark:bg-brand-500/5 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left: Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                        <i class="fa-solid fa-globe"></i> ปูรากฐานและสร้างสรรค์เว็บไซต์ระดับมืออาชีพ
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        หลักสูตรการเรียนรู้<br>
+                        <span class="text-gradient-emerald">การพัฒนาเว็บไซต์ยุคใหม่</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        เปลี่ยนโฉมจากผู้ใช้งานทั่วไปสู่ผู้สรรค์สร้างนวัตกรรมเว็บ เรียนรู้ HTML5, CSS3 และ JavaScript ล้ำสมัย ตลอดจน Full-Stack Frameworks และระบบ Cloud Infrastructure
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#syllabus" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            เข้าสู่บทเรียน <i class="fa-solid fa-circle-play"></i>
+                        </a>
+                        <a href="#playground" class="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-bold rounded-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-laptop-code"></i> ทดลองเขียนโค้ดสด
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Custom SVG Interactive Layout Mockup -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md lg:max-w-full">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600 to-brand-500 rounded-3xl rotate-3 scale-102 opacity-20 dark:opacity-30 blur-sm"></div>
+                        <div class="relative bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700">
+                            <!-- Premium Inline SVG Mockup for Web Development visualization -->
+                            <div class="relative overflow-hidden rounded-2xl bg-slate-950 aspect-video flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" class="w-full h-full p-4">
+                                    <!-- Window Frame -->
+                                    <rect x="5" y="5" width="390" height="215" rx="10" fill="#1e1e3f" stroke="#334155" stroke-width="2"/>
+                                    <!-- Window Header (Browser Bar) -->
+                                    <path d="M5 25 L395 25" stroke="#334155" stroke-width="2"/>
+                                    <circle cx="20" cy="15" r="5" fill="#ef4444"/>
+                                    <circle cx="35" cy="15" r="5" fill="#f59e0b"/>
+                                    <circle cx="50" cy="15" r="5" fill="#10b981"/>
+                                    <rect x="75" y="10" width="200" height="10" rx="5" fill="#0f172a"/>
+                                    <!-- Code Area / UI Simulation -->
+                                    <g opacity="0.85">
+                                        <!-- Left Side: HTML Markup Code lines -->
+                                        <rect x="20" y="45" width="100" height="6" rx="3" fill="#38bdf8"/>
+                                        <rect x="35" y="60" width="80" height="6" rx="3" fill="#fb7185"/>
+                                        <rect x="35" y="75" width="120" height="6" rx="3" fill="#34d399"/>
+                                        <rect x="50" y="90" width="90" height="6" rx="3" fill="#a78bfa"/>
+                                        <rect x="20" y="105" width="60" height="6" rx="3" fill="#38bdf8"/>
+                                        
+                                        <rect x="20" y="130" width="110" height="6" rx="3" fill="#f59e0b"/>
+                                        <rect x="35" y="145" width="70" height="6" rx="3" fill="#38bdf8"/>
+                                        <rect x="20" y="160" width="50" height="6" rx="3" fill="#f59e0b"/>
+                                    </g>
+                                    
+                                    <!-- Right Side: Graphic Dashboard preview mockup -->
+                                    <g transform="translate(200, 40)">
+                                        <!-- Miniature Website Preview Card -->
+                                        <rect x="10" y="5" width="165" height="135" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+                                        <!-- Banner Inside Preview -->
+                                        <rect x="20" y="15" width="145" height="40" rx="4" fill="#047857"/>
+                                        <!-- Avatar inside Preview -->
+                                        <circle cx="92.5" cy="55" r="16" fill="#111827" stroke="#059669" stroke-width="2"/>
+                                        <circle cx="92.5" cy="51" r="5" fill="#a7f3d0"/>
+                                        <path d="M80 67 C80 61, 105 61, 105 67 Z" fill="#a7f3d0"/>
+                                        <!-- Lines under card avatar -->
+                                        <rect x="40" y="80" width="105" height="5" rx="2.5" fill="#38bdf8"/>
+                                        <rect x="60" y="92" width="65" height="4" rx="2" fill="#94a3b8"/>
+                                        
+                                        <!-- Beautiful Success Pulsing Indicator -->
+                                        <circle cx="92.5" cy="115" r="8" fill="#10b981" class="animate-pulse"/>
+                                        <path d="M89 115 L91 117 L96 113" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                    </g>
+                                    <!-- Connection Line -->
+                                    <path d="M160 110 L210 110" stroke="#10b981" stroke-dasharray="3,3" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+
+                            <div class="mt-4 flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 px-1">
+                                <span><i class="fa-solid fa-code-branch mr-1 text-emerald-500"></i> โค้ดดิ้งและพรีวิวแบบ Real-Time</span>
+                                <span class="bg-emerald-50 dark:bg-emerald-950 px-2.5 py-1 rounded-full text-[10px] font-bold text-emerald-600 dark:text-emerald-300">HTML5 / Tailwind / JS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Course Syllabus & Overview Section -->
+    <section id="syllabus" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 dark:text-emerald-400 font-extrabold tracking-wider text-xs uppercase bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full">Course Outline</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    คำอธิบายรายวิชา & โครงสร้างสถาบัน
+                </h2>
+                <div class="h-1.5 w-20 bg-emerald-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 dark:text-slate-400 text-base sm:text-lg">
+                    มุ่งเน้นการลงมือเขียนโปรแกรมประยุกต์เว็บตั้งแต่พื้นฐานโครงสร้างภาษา มุ่งเข้าหาบริการฝั่งผู้ใช้ ออกแบบสเปกความยืดหยุ่น และเชื่อมต่อฐานข้อมูลได้อย่างมืออาชีพ
+                </p>
+            </div>
+
+            <!-- Learning Syllabus Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-window-maximize"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. Frontend Engineering</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        พัฒนาและแต่งเติมองค์ประกอบเว็บฝั่ง Client ด้วย HTML5 ซีแมนติก, CSS3 Flexbox/Grid และการออกแบบดีไซน์ระบบตอบรับแบบ Responsive ด้วยเฟรมเวิร์ก Tailwind CSS
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-400 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. Backend & Server Logic</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        สร้างสคริปต์ควบคุมและประมวลผลเซิร์ฟเวอร์ด้วยสภาพแวดล้อม Node.js ร่วมกับการจัดการ RESTful API นำส่งข้อมูล และการจัดระเบียบฐานข้อมูล (SQL & NoSQL)
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all group hover:-translate-y-1.5">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 rounded-2xl flex items-center justify-center text-2xl font-bold mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">3. Cloud & Web Security</h3>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                        เรียนรู้วิธีการนำแอปขึ้นติดตั้ง (CI/CD Deployments) ตรวจตราความปลอดภัยของโดเมน ป้องกันภัยคุกคามพื้นฐาน เช่น Cross-Site Scripting (XSS) และ SQL Injection
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Web Architecture Section -->
+    <section id="architecture" class="py-16 md:py-24 bg-slate-100 dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 dark:text-brand-400 font-extrabold tracking-wider text-xs uppercase bg-brand-50 dark:bg-brand-950/40 px-3 py-1 rounded-full">3-Tier System Architecture</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    เจาะลึก 4 เลเยอร์ของระบบการเขียนเว็บ
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    คลิกแต่ละเลเยอร์หลักสูตรเพื่อดูรายละเอียด บทบาททางธุรกิจ เทคโนโลยีเด่น และสิ่งที่คุณต้องทำจริงในชั่วโมงห้องปฏิบัติการ
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Navigation Tab Buttons -->
+                <div class="lg:col-span-5 flex flex-col gap-3">
+                    <button onclick="switchWebLayer(1)" id="webBtn-1" class="web-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-500/10 text-slate-900 dark:text-white transition-all flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">1</span>
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base">หน้าบ้านเว็บแอปพลิเคชัน</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Frontend Layer (UI / Client-side)</p>
+                        </div>
+                    </button>
+                    
+                    <button onclick="switchWebLayer(2)" id="webBtn-2" class="web-btn text-left p-4 rounded-xl border-2 border-transparent bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm shrink-0">2</span>
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base">เซิร์ฟเวอร์หลังบ้านประมวลผล</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Backend Layer (Application logic)</p>
+                        </div>
+                    </button>
+
+                    <button onclick="switchWebLayer(3)" id="webBtn-3" class="web-btn text-left p-4 rounded-xl border-2 border-transparent bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm shrink-0">3</span>
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base">ฐานข้อมูลและที่บันทึกพอร์ทัล</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Database Layer (Data storage)</p>
+                        </div>
+                    </button>
+
+                    <button onclick="switchWebLayer(4)" id="webBtn-4" class="web-btn text-left p-4 rounded-xl border-2 border-transparent bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm shrink-0">4</span>
+                        <div>
+                            <h4 class="font-bold text-sm sm:text-base">ระบบติดตั้ง คลาวด์ และส่งมอบ</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">DevOps & Cloud (Hosting / CI-CD)</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Display Details Panel -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-hidden">
+                    <div class="absolute right-0 top-0 translate-x-1/4 -translate-y-1/4 opacity-[0.03] text-[200px] pointer-events-none font-extrabold text-slate-900 dark:text-white" id="layerWatermark">1</div>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300" id="layerLabel">LAYER 01</span>
+                            <span class="text-slate-400 dark:text-slate-500">|</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-semibold" id="layerEnglishTitle">Frontend Layer</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white" id="layerThaiTitle">หน้าบ้านแอปพลิเคชัน (Frontend Presentation)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base" id="layerDescription">
+                            เน้นการแปลงดีไซน์และความคิดสร้างสรรค์ออกมาเป็นโค้ดที่รันบนเว็บเบราว์เซอร์ของผู้ใช้งาน คอยรับข้อมูล ควบคุมดูแลสีสัน ฟอนต์ ไอคอน การจัดรูปทรง และอนิเมชันให้เหมาะสมและตอบรับรวดเร็วในทุกหน้าจอมือถือและเดสก์ท็อป
+                        </p>
+                        
+                        <div class="border-t border-slate-150 dark:border-slate-700 pt-5">
+                            <h5 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3"><i class="fa-solid fa-list-check text-emerald-500 mr-1.5"></i> ทักษะที่ฝึกฝน & เทคโนโลยีที่เรียนรู้:</h5>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-400 text-sm" id="layerActivities">
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-[8px] text-emerald-500 mt-2 shrink-0"></i> <span>เขียนโค้ดจัดโครงสร้างด้วย HTML5 และแต่งเสริมสไตล์อย่างรวดเร็วด้วย Tailwind CSS Utility classes</span></li>
+                                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-[8px] text-emerald-500 mt-2 shrink-0"></i> <span>ใช้งาน JavaScript DOM Manipulation เพื่อเพิ่มการตอบสนองเชิงโต้ตอบกับปุ่มกดและเมนูนำทาง</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Tech Layer Categorization Game Section -->
+    <section id="game" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-600 dark:text-brand-400 font-extrabold tracking-wider text-xs uppercase bg-brand-50 dark:bg-brand-950/40 px-3 py-1 rounded-full">Mini-Game Challenge</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    เกมประสอบความรู้: แยกเลเยอร์เทคโนโลยีเว็บ
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    ท้าทายสมอง! วิเคราะห์ชื่อเทคโนโลยีและจับหมวดหมู่ให้ตรงกับเลเยอร์ระบบเว็บ (Frontend, Backend, Database) เมื่อเสร็จสิ้นกดตรวจความถูกต้องเพื่อเช็กความแม่นยำ
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-slate-50 dark:bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-md">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <!-- Tech Items Stack -->
+                    <div class="md:col-span-4 space-y-3">
+                        <h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">เทคโนโลยีที่ต้องจัดหมวดหมู่:</h4>
+                        <div id="techCardsContainer" class="space-y-2">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Sorters Target Columns -->
+                    <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Frontend Layer Box -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-700 border-2 border-dashed border-slate-200 dark:border-slate-600 flex flex-col justify-between min-h-[160px]">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 block mb-3"><i class="fa-solid fa-window-restore mr-1"></i> Frontend</span>
+                                <div id="layerTarget-frontend" class="space-y-2 min-h-[100px] flex flex-col justify-start">
+                                    <!-- Targets item -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Backend Layer Box -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-700 border-2 border-dashed border-slate-200 dark:border-slate-600 flex flex-col justify-between min-h-[160px]">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300 block mb-3"><i class="fa-solid fa-server mr-1"></i> Backend</span>
+                                <div id="layerTarget-backend" class="space-y-2 min-h-[100px] flex flex-col justify-start">
+                                    <!-- Targets item -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Database Layer Box -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-700 border-2 border-dashed border-slate-200 dark:border-slate-600 flex flex-col justify-between min-h-[160px]">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 block mb-3"><i class="fa-solid fa-database mr-1"></i> Database</span>
+                                <div id="layerTarget-database" class="space-y-2 min-h-[100px] flex flex-col justify-start">
+                                    <!-- Targets item -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons and Status -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 mt-8 border-t border-slate-200 dark:border-slate-700">
+                    <button onclick="resetWebGame()" class="text-xs font-bold text-slate-500 hover:text-slate-850 dark:text-slate-400 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> รีเซ็ตตัวเกมใหม่
+                    </button>
+                    
+                    <button onclick="checkWebGameScore()" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all transform active:scale-95 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> ตรวจความถูกต้องทั้งหมด
+                    </button>
+                </div>
+
+                <!-- Custom Feedback Display (No Alert) -->
+                <div id="gameFeedbackBlock" class="hidden mt-6 p-4 rounded-xl border text-sm font-semibold transition-all duration-300">
+                    <!-- Feedback injection via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML & Tailwind Live Code Playground Section -->
+    <section id="playground" class="py-16 md:py-24 bg-slate-100 dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 dark:text-emerald-400 font-extrabold tracking-wider text-xs uppercase bg-emerald-100 dark:bg-emerald-950/40 px-3 py-1 rounded-full">Live Workspace Editor</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    กระดานทดลองโค้ดพัฒนาเว็บ (Web Sandbox)
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    ฝึกฝีมือและปรับแต่งเลย์เอาต์หน้าจอด้วยภาษา HTML และสไตล์ชีท Tailwind CSS ทางด้านซ้าย และมองเห็นผลลัพธ์การเรนเดอร์ในบราวเซอร์จำลองทางด้านขวาแบบเรียลไทม์!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Code Editor Area -->
+                <div class="lg:col-span-6 flex flex-col bg-slate-950 rounded-3xl overflow-hidden border border-slate-800 shadow-xl min-h-[420px]">
+                    <div class="bg-slate-900 px-5 py-4 border-b border-slate-800/80 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-rose-500 block"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500 block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 block"></span>
+                            </div>
+                            <span class="text-xs text-slate-400 font-mono ml-2">web_dev_preview.html</span>
+                        </div>
+                        <button onclick="compileWebPlayground()" class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-md shadow-emerald-500/20">
+                            <i class="fa-solid fa-play"></i> ประมวลโค้ด
+                        </button>
+                    </div>
+                    
+                    <textarea id="webCodeArea" class="w-full flex-grow p-4 bg-slate-950 text-emerald-400 font-mono text-sm leading-relaxed focus:outline-none resize-none min-h-[320px]" spellcheck="false" autocomplete="off"><!-- ฝึกปรับแต่งและแก้ไขข้อความด้านล่างได้เลยครับ -->
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-tr from-emerald-50 to-teal-100 p-6">
+  <div class="bg-white p-6 rounded-2xl shadow-xl max-w-sm text-center border border-teal-50">
+    <div class="w-16 h-16 bg-emerald-600 text-white rounded-full flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+      🌐
+    </div>
+    <h3 class="text-xl font-bold text-slate-900">เว็บไซต์แรกของฉัน!</h3>
+    <p class="text-slate-500 text-sm mt-2">
+      โครงสร้างทั้งหมดถูกคอมไพล์ในเว็บบราวเซอร์จำลอง คุณกำลังเรียนรู้โครงสร้างระบบ HTML5 และคุณสมบัติความรวดเร็วของ Tailwind CSS
+    </p>
+    <div class="mt-4 flex gap-2 justify-center">
+      <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[10px] font-bold rounded-full">#HTML5</span>
+      <span class="px-2.5 py-1 bg-teal-50 text-teal-700 text-[10px] font-bold rounded-full">#TailwindCSS</span>
+    </div>
+  </div>
+</div></textarea>
+                </div>
+
+                <!-- Preview Display Sandbox -->
+                <div class="lg:col-span-6 flex flex-col bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl min-h-[420px]">
+                    <div class="bg-slate-100 dark:bg-slate-700 px-5 py-4 border-b border-slate-200 dark:border-slate-600 flex items-center justify-between">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-desktop text-xs text-slate-500 dark:text-slate-400 mr-2"></i>
+                            <span class="text-xs text-slate-600 dark:text-slate-300 font-bold">บราวเซอร์จำลอง (IFrame Sandbox)</span>
+                        </div>
+                        <div class="flex gap-1">
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-500"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-500"></span>
+                        </div>
+                    </div>
+                    <div class="flex-grow bg-slate-50 dark:bg-slate-900 relative">
+                        <iframe id="webPlaygroundIframe" class="w-full h-full min-h-[320px] bg-white border-0" sandbox="allow-scripts allow-modals"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Tech Stack Pathfinder Recommender Section -->
+    <section id="pathfinder" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-600 dark:text-brand-400 font-extrabold tracking-wider text-xs uppercase bg-brand-50 dark:bg-brand-950/40 px-3 py-1 rounded-full">Web Technology Architect</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    ระบบวิเคราะห์จัดชุดเรียนเขียนเว็บ (Web Tech Stack Recommender)
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    ระบุเป้าหมายเว็บไซต์ที่คุณอยากทำและระดับความคุ้นเคย เพื่อให้ระบบคัดแยกคำแนะนำสแต็กเทคโนโลยีชั้นนำพร้อมทิศทางเรียนรู้อย่างตรงประเด็น
+                </p>
+            </div>
+
+            <!-- Selector Form -->
+            <div class="max-w-4xl mx-auto bg-slate-50 dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-10 shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <label for="webProjSelect" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">1. ลักษณะโปรเจกต์เว็บที่ใฝ่ฝันอยากพัฒนา?</label>
+                        <select id="webProjSelect" class="w-full bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none transition-colors">
+                            <option value="landing-page">Landing Page หรือเว็บแนะนำธุรกิจส่วนตัว (เน้นสไตล์, สวยงาม, ค้นหาเจอง่าย)</option>
+                            <option value="ecommerce-app">E-Commerce หรือระบบจัดการซื้อขาย (เน้นฐานข้อมูลสินค้า, ความแม่นยำสูง)</option>
+                            <option value="realtime-dashboard">Real-Time Web App หรือแดชบอร์ดดูระบบเซนเซอร์ (เน้นการอัปเดตข้อมูลด่วน)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="studentExperience" class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-3">2. พื้นฐานในการเขียนโปรแกรมของคุณ ณ ตอนนี้?</label>
+                        <select id="studentExperience" class="w-full bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 text-slate-800 dark:text-white rounded-xl px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none transition-colors">
+                            <option value="no-background">ไม่มีเลย (เพิ่งเริ่มต้นสนใจเขียนโค้ด อยากเข้าใจภาพรวมก่อน)</option>
+                            <option value="basic-html-js">พอรู้สัญลักษณ์แท็ก HTML และประวัติ JavaScript มาบ้าง</option>
+                            <option value="ready-for-framework">เข้าใจตรรกะ Loops/Functions และพร้อมท้าทายเฟรมเวิร์กขั้นสูง</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-center pb-6 border-b border-slate-200 dark:border-slate-700 mb-8">
+                    <button onclick="calculateWebStack()" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/10 transition-all flex items-center gap-2 transform active:scale-95">
+                        <i class="fa-solid fa-compass"></i> ค้นหารูปแบบการจัดชุดเครื่องมือ
+                    </button>
+                </div>
+
+                <!-- Recommended Path Block Container -->
+                <div id="pathfinderResult" class="hidden space-y-6">
+                    <div class="flex items-center gap-3 bg-emerald-50 dark:bg-emerald-950/40 p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/55">
+                        <div class="w-10 h-10 bg-emerald-600 text-white rounded-lg flex items-center justify-center text-lg"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div>
+                            <span class="text-xs text-emerald-600 dark:text-emerald-300 font-extrabold uppercase">ชุดการเรียนรู้ที่คุณเหมาะที่สุด</span>
+                            <h4 class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg" id="recWebGroup">ชุดการเรียนรู้: -</h4>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Frontend -->
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 shadow-sm">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">ฝั่งหน้าจอ (Frontend)</span>
+                            <h5 class="font-bold text-emerald-600 dark:text-emerald-400 text-lg" id="recWebFrontend">-</h5>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed" id="recWebFrontendDesc">-</p>
+                        </div>
+                        
+                        <!-- Backend -->
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 shadow-sm">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">ฝั่งประมวลผล (Backend)</span>
+                            <h5 class="font-bold text-brand-600 dark:text-brand-400 text-lg" id="recWebBackend">-</h5>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed" id="recWebBackendDesc">-</p>
+                        </div>
+
+                        <!-- Database -->
+                        <div class="p-4 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 shadow-sm">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">ฐานข้อมูล (Database)</span>
+                            <h5 class="font-bold text-amber-600 dark:text-amber-400 text-lg" id="recWebDatabase">-</h5>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed" id="recWebDatabaseDesc">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Teacher Tip -->
+                    <div class="bg-amber-50 dark:bg-amber-950/20 p-4 rounded-xl border border-amber-200 dark:border-amber-900/40 text-xs sm:text-sm text-amber-800 dark:text-amber-300 leading-relaxed flex gap-2.5 items-start">
+                        <i class="fa-solid fa-lightbulb mt-1 text-base shrink-0"></i>
+                        <div>
+                            <strong class="font-bold block mb-0.5">คำแนะแนวสำคัญจากคณาจารย์:</strong>
+                            <span id="recWebTip">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quiz Section -->
+    <section id="quiz" class="py-16 md:py-24 bg-slate-100 dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 dark:text-emerald-400 font-extrabold tracking-wider text-xs uppercase bg-emerald-100 dark:bg-emerald-950/40 px-3 py-1 rounded-full">Core Theory Check</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    แบบประเมินความรู้ก่อนปฏิบัติงานเว็บ
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    เตรียมความคุ้นชินเชิงทฤษฎีกับหัวใจหลัก 3 ข้อของเว็บเบราว์เซอร์และการประมวลผลเครือข่ายอินเทอร์เน็ต
+                </p>
+            </div>
+
+            <!-- Quiz Arena -->
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-10 shadow-lg">
+                <div id="quizWorkspace">
+                    <div class="flex justify-between items-center mb-6 text-xs text-slate-400 dark:text-slate-500 font-bold">
+                        <span id="quizCounterLabel">ข้อที่ 1 จาก 3</span>
+                        <span id="quizScoreLabel">คะแนนปัจจุบัน: 0</span>
+                    </div>
+
+                    <h3 id="quizQuestionText" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-6 leading-relaxed">
+                        คำถามกำลังโหลด...
+                    </h3>
+
+                    <div class="space-y-3" id="quizChoicesBox">
+                        <!-- Choices injected dynamically -->
+                    </div>
+
+                    <!-- Custom Alert Box -->
+                    <div id="quizAnswerAlert" class="hidden mt-6 p-4 rounded-xl text-sm font-semibold transition-all duration-300"></div>
+
+                    <div class="flex justify-end mt-8">
+                        <button id="quizNextBtn" onclick="onNextQuestion()" disabled class="px-6 py-3 bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-not-allowed font-bold rounded-xl transition-all flex items-center gap-2">
+                            <span>ถัดไป</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Screen -->
+                <div id="quizCompletionScreen" class="hidden text-center space-y-6 py-6">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-400 rounded-full flex items-center justify-center text-3xl mx-auto shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">ทำแบบทดสอบเรียบร้อยแล้ว!</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">นี่คือคะแนนรวมและข้อวิเคราะห์ทักษะการเรียนรู้</p>
+                    </div>
+                    <div class="text-5xl font-extrabold text-emerald-600 dark:text-emerald-400" id="finalScoreLabel">
+                        0 / 3
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm max-w-md mx-auto leading-relaxed" id="finalScoreMessage">
+                        วิเคราะห์ผลของคุณเรียบร้อย
+                    </p>
+                    <button onclick="resetWebQuiz()" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition-all transform active:scale-95">
+                        ทำแบบทดสอบใหม่อีกครั้ง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Office Hours Scheduler Section -->
+    <section id="scheduler" class="py-16 md:py-24 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-teal-600 dark:text-teal-400 font-extrabold tracking-wider text-xs uppercase bg-teal-50 dark:bg-teal-950/40 px-3 py-1 rounded-full">Academic Support</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    จองเวลานัดพบปรึกษาโครงการพัฒนาเว็บ (Office Hours)
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    นักศึกษาในรายวิชาที่ต้องการขอนัดแนะรับคำแนะนำเกี่ยวกับโครงงานกลุ่ม, วิเคราะห์ความถูกต้องของ API หรือการดีบั๊กเซิร์ฟเวอร์ สามารถจองคิวลงนัดหมายล่วงหน้าได้ที่นี่
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
+                <!-- Appointment Form -->
+                <div class="lg:col-span-5 bg-slate-50 dark:bg-slate-800 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <h3 class="font-extrabold text-lg text-slate-900 dark:text-white mb-6">ฟอร์มส่งข้อมูลจองเวลา</h3>
+                    
+                    <form id="schedulerForm" onsubmit="onBookSession(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">ชื่อ-นามสกุล นักศึกษา</label>
+                            <input type="text" id="stuName" required placeholder="เช่น นายสมเกียรติ พัฒนาเว็บ" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">อีเมลติดต่อกลับ</label>
+                            <input type="email" id="stuEmail" required placeholder="example@university.ac.th" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">วันที่ขอนัดหมาย</label>
+                                <input type="date" id="stuDate" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">คาบเวลา</label>
+                                <select id="stuTime" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors">
+                                    <option value="09:00 - 10:30 น.">09:00 - 10:30 น.</option>
+                                    <option value="11:00 - 12:30 น.">11:00 - 12:30 น.</option>
+                                    <option value="14:00 - 15:30 น.">14:00 - 15:30 น.</option>
+                                    <option value="16:00 - 17:30 น.">16:00 - 17:30 น.</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1.5">หัวข้อหรือปัญหาของโครงงาน</label>
+                            <textarea id="stuTopic" rows="3" required placeholder="ระบุขอบข่ายสแต็กเทคโนโลยีที่พบขัดข้อง เช่น การติดตั้ง Tailwind CSS หรือฟอร์แมต JSON บิดพริ้ว" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-all shadow-md shadow-emerald-500/25 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-calendar-check"></i> บันทึกข้อมูลคิวจอง
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Appointments List -->
+                <div class="lg:col-span-7 flex flex-col justify-between">
+                    <div class="bg-slate-50 dark:bg-slate-800/80 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-4 pb-4 border-b border-slate-200 dark:border-slate-700">
+                            <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">สถานะคิวจองในระบบคอมพิวเตอร์นี้</h3>
+                            <span class="px-2.5 py-1 bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-300 rounded-full font-bold text-[10px]"><i class="fa-solid fa-clock-rotate-left"></i> LocalStorage active</span>
+                        </div>
+                        
+                        <!-- Empty list state message -->
+                        <div id="noBookingsMsg" class="flex-grow flex flex-col items-center justify-center text-center py-10">
+                            <i class="fa-solid fa-calendar-xmark text-5xl text-slate-300 dark:text-slate-600 mb-3"></i>
+                            <h4 class="font-bold text-slate-500 dark:text-slate-400 text-sm">ยังไม่มีสถิติคิวจองใดๆ ในเครื่องนี้</h4>
+                            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">ใช้ฟอร์มบันทึกเวลาข้างซ้ายเพื่อลงนัดพบปรึกษาโครงงาน</p>
+                        </div>
+
+                        <!-- Active list container -->
+                        <div id="bookingsListWrapper" class="hidden flex-grow overflow-y-auto max-h-[320px] pr-1 space-y-3">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Developer Profile Section (Final Page) -->
+    <section id="developer" class="py-16 md:py-24 bg-slate-100 dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-emerald-600 dark:text-emerald-400 font-extrabold tracking-wider text-xs uppercase bg-emerald-100 dark:bg-emerald-950/40 px-3 py-1 rounded-full">Developer Profile</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-4 mb-4">
+                    ผู้จัดทำระบบและพัฒนาเว็บไซต์
+                </h2>
+                <div class="h-1.5 w-20 bg-emerald-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">
+                    ข้อมูลผู้พัฒนาและออกแบบพอร์ทัลระบบการเรียนรู้แบบโต้ตอบวิชาการพัฒนาเว็บไซต์ยุคใหม่
+                </p>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-emerald-500/10 dark:bg-emerald-500/5 rounded-full blur-3xl"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Developer Avatar with Google Drive Link -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="relative group">
+                            <!-- Premium Background Glow Effect -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600 to-brand-500 rounded-2xl rotate-3 group-hover:rotate-6 scale-102 opacity-30 blur-sm transition-all duration-300"></div>
+                            <div class="relative bg-slate-50 dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-700">
+                                <div class="w-56 h-72 md:w-60 md:h-80 overflow-hidden rounded-xl bg-slate-150 dark:bg-slate-800 flex items-center justify-center relative">
+                                    <!-- Embedded direct link image from Google Drive -->
+                                    <img 
+                                        src="https://lh3.googleusercontent.com/d/13K516tkZcw9wsf_j8_MYuu1KwzZultYw" 
+                                        alt="นายอัษฎาวุฒิ ทับโทน" 
+                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        id="developerProfileImage"
+                                        onerror="this.onerror=null; this.src='https://placehold.co/400x500/059669/ffffff?text=Asdawut';"
+                                    />
+                                </div>
+                            </div>
+                            <span class="absolute -top-3 -right-3 px-3 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-full shadow-lg">
+                                <i class="fa-solid fa-code mr-1"></i> Web Developer
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Developer Information -->
+                    <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full">ผู้พัฒนาแอปพลิเคชันหลัก</span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-3">นายอัษฎาวุฒิ ทับโทน</h3>
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mt-2">
+                                <span class="px-3 py-1 bg-brand-50 dark:bg-brand-950/50 text-brand-600 dark:text-brand-300 text-xs font-bold rounded-lg border border-brand-150 dark:border-brand-900/50">
+                                    <i class="fa-solid fa-id-card mr-1"></i> รหัสนักศึกษา: 674295022
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                            มุ่งมั่นศึกษาและสร้างสรรค์ระบบงานเทคโนโลยีสารสนเทศสมัยใหม่ โดยพัฒนาโครงงานการเรียนรู้นี้เพื่อถ่ายทอดสถาปัตยกรรมเว็บแบบ 4 เลเยอร์, ระบบจองเวลาที่มีประสิทธิภาพ และการทดลองเขียนโค้ดสดบน Sandbox แบบเรียลไทม์
+                        </p>
+
+                        <!-- Highlights tags -->
+                        <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/60 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-150 dark:border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-cube text-emerald-500"></i> Responsive UI Design
+                            </span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-700/60 text-xs font-semibold text-slate-600 dark:text-slate-300 border border-slate-150 dark:border-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-laptop-code text-brand-500"></i> Interactive Web Developer
+                            </span>
+                        </div>
+
+                        <!-- Action links -->
+                        <div class="border-t border-slate-150 dark:border-slate-700 pt-6 flex flex-col sm:flex-row gap-4 items-center justify-center md:justify-start">
+                            <a href="mailto:674295022@university.ac.th" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md shadow-emerald-500/10 hover:shadow-emerald-500/20 transition-all flex items-center gap-2 transform active:scale-95">
+                                <i class="fa-regular fa-envelope"></i> ติดต่อผู้จัดทำ
+                            </a>
+                            <div class="flex gap-2.5">
+                                <a href="https://github.com" target="_blank" class="w-10 h-10 bg-slate-50 hover:bg-slate-150 dark:bg-slate-700 dark:hover:bg-slate-600 rounded-xl text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors shadow-sm" aria-label="GitHub Profiles">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </a>
+                                <a href="https://linkedin.com" target="_blank" class="w-10 h-10 bg-slate-50 hover:bg-slate-150 dark:bg-slate-700 dark:hover:bg-slate-600 rounded-xl text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors shadow-sm" aria-label="LinkedIn Profiles">
+                                    <i class="fa-brands fa-linkedin text-lg"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 transition-colors duration-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                <!-- Brand Info Column -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-600 text-white p-2.5 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-code text-xl"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight text-white">WebDev Academy</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                        พอร์ทัลรวบรวมสื่อความรู้และกิจกรรมปฏิบัติงานคอมพิวเตอร์รายวิชาพัฒนาเว็บไซต์ระดับอุดมศึกษา เพื่อการบ่มเพาะวิศวกรซอฟต์แวร์สู่สังคมและอุตสาหกรรมในยุคดิจิทัล
+                    </p>
+                </div>
+
+                <!-- Navigation Quick links -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase">แผนผังเว็บ</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#syllabus" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-1.5 text-emerald-500"></i> โครงสร้างวิชา</a></li>
+                        <li><a href="#architecture" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-1.5 text-emerald-500"></i> สถาปัตยกรรม 4 เลเยอร์</a></li>
+                        <li><a href="#game" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-1.5 text-emerald-500"></i> เกมทดสอบแยกประเภท</a></li>
+                        <li><a href="#playground" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-1.5 text-emerald-500"></i> กระดานทดลองโค้ดสด</a></li>
+                        <li><a href="#developer" class="hover:text-white transition-colors"><i class="fa-solid fa-chevron-right text-[10px] mr-1.5 text-emerald-500"></i> ผู้จัดทำ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Resources links -->
+                <div class="md:col-span-4 space-y-4">
+                    <h4 class="text-white font-semibold text-sm tracking-wider uppercase">แหล่งข้อมูลการเรียนรู้เสริม</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">ค้นหามาตรฐานการเขียนเว็บ คูมือสากล และไลบรารีอ้างอิงเพื่อสนับสนุนการทำโปรเจกต์งานกลุ่ม</p>
+                    <div class="flex flex-col gap-2">
+                        <a href="https://developer.mozilla.org" target="_blank" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg flex items-center justify-between transition-colors">
+                            <span><i class="fa-brands fa-chrome mr-1.5 text-orange-500"></i> คู่มือ Mozilla Web Docs (MDN)</span>
+                            <i class="fa-solid fa-up-right-from-square text-[10px] text-slate-500"></i>
+                        </a>
+                        <a href="https://tailwindcss.com" target="_blank" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg flex items-center justify-between transition-colors">
+                            <span><i class="fa-solid fa-wind mr-1.5 text-teal-400"></i> อ้างอิงสไตล์ชีท Tailwind CSS</span>
+                            <i class="fa-solid fa-up-right-from-square text-[10px] text-slate-500"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Credits -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 2026 วิชาการพัฒนาเว็บไซต์ยุคใหม่ (WebDev Academy). สงวนลิขสิทธิ์ทั้งหมดตาม พรบ. ลิขสิทธิ์ทางการศึกษา</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-slate-300">นโยบายความเป็นส่วนตัว</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-slate-300">ระเบียบเงื่อนไขการใช้บริการ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts Area -->
+    <script>
+        // --- 1. Theme Toggle Persistence (Dark/Light mode) ---
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeToggleIcon = document.getElementById('themeToggleIcon');
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleIcon.className = 'fa-solid fa-sun text-lg';
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleIcon.className = 'fa-solid fa-moon text-lg';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeToggleIcon.className = 'fa-solid fa-moon text-lg';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleIcon.className = 'fa-solid fa-sun text-lg';
+            }
+        });
+
+        // --- 2. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 3. Interactive Web Architecture Layer switcher ---
+        const webLayersData = [
+            {
+                num: "1",
+                label: "LAYER 01",
+                engTitle: "Frontend Presentation Layer",
+                thaiTitle: "หน้าบ้านแอปพลิเคชัน (Frontend UI/UX)",
+                desc: "เน้นการแปลงดีไซน์และความคิดสร้างสรรค์ออกมาเป็นโค้ดที่รันบนเว็บเบราว์เซอร์ของผู้ใช้งาน คอยรับข้อมูล ควบคุมดูแลสีสัน ฟอนต์ ไอคอน การจัดรูปทรง และอนิเมชันให้เหมาะสมและตอบรับรวดเร็วในทุกหน้าจอมือถือและเดสก์ท็อป",
+                activities: [
+                    "เขียนโค้ดจัดโครงสร้างด้วย HTML5 และแต่งเสริมสไตล์อย่างรวดเร็วด้วย Tailwind CSS Utility classes",
+                    "ใช้งาน JavaScript DOM Manipulation เพื่อเพิ่มการตอบสนองเชิงโต้ตอบกับปุ่มกดและเมนูนำทาง"
+                ]
+            },
+            {
+                num: "2",
+                label: "LAYER 02",
+                engTitle: "Backend Application Layer",
+                thaiTitle: "สมองส่วนประมวลผลและการตั้งระบบเซิร์ฟเวอร์ (Backend Core)",
+                desc: "อยู่เบื้องหลังคอยรับส่งข้อมูลจากฝั่งผู้ใช้ ทำหน้าที่ตรวจสอบความถูกต้อง คัดกรองรหัสผ่าน เข้ารหัสความปลอดภัย คิดคำนวณราคา หรือสกัดพิกัดข้อมูลก่อนตอบรับความต้องการส่งกลับไปแสดงผลทางหน้าบ้านอย่างปลอดภัย",
+                activities: [
+                    "ฝึกเขียนโปรแกรมเซิร์ฟเวอร์ด้วย Node.js และ Express Framework เพื่อทำระบบเราต์ติ้งจัดการ HTTP requests",
+                    "ออกแบบช่องทางสื่อสาร RESTful APIs เพื่อให้นักพัฒนาแอปฯ หรือระบบพารท์เนอร์นำไปประสานงานข้อมูลได้สะดวก"
+                ]
+            },
+            {
+                num: "3",
+                label: "LAYER 03",
+                engTitle: "Database Storage Layer",
+                thaiTitle: "พื้นที่จัดเก็บฐานข้อมูลและคลังประวัติแอป (Database Schema)",
+                desc: "จัดเก็บรักษาบัญชีสมาชิก คอลเลกชันสินค้า สเปกค่าคอนฟิกูเรชันต่างๆ ของโครงการเอาไว้ในคอมพิวเตอร์อย่างเป็นระเบียบ แตกต่างตามความเหมาะสมในการเรียกใช้ เช่น แบบเชิงโครงสร้างตารางสัมพันธ์ หรือแบบเอกสารอิสระ",
+                activities: [
+                    "ออกแบบความเชื่อมโยงความสัมพันธ์ของดาต้าเบส (Entity Relationship Diagram - ERD) และเขียนชุดคำสั่ง SQL คิวรีข้อมูล",
+                    "ทดลองจัดการกับคลังเอกสารสไตล์ NoSQL โดยใช้งานฐานข้อมูล Document storage ยอดนิยมเช่น MongoDB"
+                ]
+            },
+            {
+                num: "4",
+                label: "LAYER 04",
+                engTitle: "DevOps & Cloud Deployment Layer",
+                thaiTitle: "งานวิศวกรรมติดตั้งและคุมระบบคลาวด์ (DevOps / Infrastructure)",
+                desc: "การนำโค้ดที่เขียนเสร็จทั้งหมดขึ้นไปประมวลผลบนเซิร์ฟเวอร์อินเทอร์เน็ตสาธารณะระดับโลก เพื่อให้คนทั่วไปเปิดโดเมนเข้ามาดูได้ตลอด 24 ชั่วโมง พร้อมระบบเช็กสุขภาพเซิร์ฟเวอร์อัตโนมัติหากมีผู้ใช้งานล้นหลาม",
+                activities: [
+                    "เรียนรู้แนวทางติดตั้งใช้งานเว็บเพจอย่างรวดเร็ว (CI/CD Deployments) ผ่านแพลตฟอร์มคลาวด์ เช่น Vercel หรือ Netlify",
+                    "กำหนดพารามิเตอร์ด้านความปลอดภัย ติดใบรับรอง SSL/HTTPS และตรวจสอบการบำรุงรักษาโดเมนเนมของตนเอง"
+                ]
+            }
+        ];
+
+        function switchWebLayer(index) {
+            const data = webLayersData[index - 1];
+            
+            document.getElementById('layerWatermark').innerText = data.num;
+            document.getElementById('layerLabel').innerText = data.label;
+            document.getElementById('layerEnglishTitle').innerText = data.engTitle;
+            document.getElementById('layerThaiTitle').innerText = data.thaiTitle;
+            document.getElementById('layerDescription').innerText = data.desc;
+            
+            const ul = document.getElementById('layerActivities');
+            ul.innerHTML = "";
+            data.activities.forEach(act => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2";
+                li.innerHTML = `<i class="fa-solid fa-circle-dot text-[8px] text-emerald-500 mt-2 shrink-0"></i> <span>${act}</span>`;
+                ul.appendChild(li);
+            });
+
+            // Handle active class visually for buttons
+            const buttons = document.querySelectorAll('.web-btn');
+            buttons.forEach(btn => {
+                btn.className = "web-btn text-left p-4 rounded-xl border-2 border-transparent bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/80 transition-all flex items-center gap-4";
+                const badge = btn.querySelector('span');
+                badge.className = "w-8 h-8 rounded-full bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-sm shrink-0";
+            });
+
+            const activeBtn = document.getElementById(`webBtn-${index}`);
+            activeBtn.className = "web-btn text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-500/10 text-slate-900 dark:text-white transition-all flex items-center gap-4";
+            const activeBadge = activeBtn.querySelector('span');
+            activeBadge.className = "w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0";
+        }
+
+        // --- 4. Web Tech Layer Categorization Game Logic ---
+        const gameItems = [
+            { id: "react", name: "React JS", category: "frontend" },
+            { id: "express", name: "Express.js", category: "backend" },
+            { id: "postgres", name: "PostgreSQL", category: "database" },
+            { id: "tailwind", name: "Tailwind CSS", category: "frontend" },
+            { id: "django", name: "Django (Python)", category: "backend" },
+            { id: "mongo", name: "MongoDB", category: "database" }
+        ];
+
+        // Keeps track of which tech card is classified in which target layer array
+        let userGameAllocation = {
+            frontend: [],
+            backend: [],
+            database: []
+        };
+        // Items currently unallocated/left in the sidebar
+        let unallocatedTechItems = [...gameItems];
+
+        function shuffleUnallocated() {
+            // Shuffle using Fisher-Yates
+            for (let i = unallocatedTechItems.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [unallocatedTechItems[i], unallocatedTechItems[j]] = [unallocatedTechItems[j], unallocatedTechItems[i]];
+            }
+        }
+
+        function renderWebGameBoards() {
+            // Render remaining item list in sidebar
+            const container = document.getElementById('techCardsContainer');
+            container.innerHTML = "";
+            
+            if (unallocatedTechItems.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 italic text-center py-4">จัดเรียงเทคโนโลยีหมดแล้ว!</p>`;
+            } else {
+                unallocatedTechItems.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "p-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl shadow-sm text-xs font-bold text-slate-700 dark:text-slate-200 flex flex-col gap-2 transition-all";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span><i class="fa-solid fa-cube text-emerald-500 mr-1.5"></i> ${item.name}</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1 pt-1.5 border-t border-slate-100 dark:border-slate-600">
+                            <button onclick="allocateTechItem('${item.id}', 'frontend')" class="py-1 px-1 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold rounded">Frontend</button>
+                            <button onclick="allocateTechItem('${item.id}', 'backend')" class="py-1 px-1 bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/40 dark:hover:bg-brand-900/60 text-brand-700 dark:text-brand-300 text-[10px] font-bold rounded">Backend</button>
+                            <button onclick="allocateTechItem('${item.id}', 'database')" class="py-1 px-1 bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 text-[10px] font-bold rounded">Database</button>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Render Target Boards
+            const boards = ['frontend', 'backend', 'database'];
+            boards.forEach(board => {
+                const boardDiv = document.getElementById(`layerTarget-${board}`);
+                boardDiv.innerHTML = "";
+                
+                const itemsInBoard = userGameAllocation[board];
+                if (itemsInBoard.length === 0) {
+                    boardDiv.innerHTML = `<span class="text-[10px] text-slate-400 dark:text-slate-500 italic m-auto py-6 block text-center">ว่างเปล่า</span>`;
+                } else {
+                    itemsInBoard.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = "flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800 rounded-lg text-xs font-semibold text-slate-800 dark:text-slate-200 border border-slate-150 dark:border-slate-600";
+                        div.innerHTML = `
+                            <span>${item.name}</span>
+                            <button onclick="unallocateTechItem('${item.id}', '${board}')" class="text-rose-500 hover:text-rose-700 px-1 text-xs" title="ดึงออก"><i class="fa-solid fa-xmark"></i></button>
+                        `;
+                        boardDiv.appendChild(div);
+                    });
+                }
+            });
+        }
+
+        function allocateTechItem(itemId, targetLayer) {
+            const itemIdx = unallocatedTechItems.findIndex(i => i.id === itemId);
+            if (itemIdx === -1) return;
+            
+            const item = unallocatedTechItems[itemIdx];
+            unallocatedTechItems.splice(itemIdx, 1);
+            userGameAllocation[targetLayer].push(item);
+            
+            renderWebGameBoards();
+            hideGameFeedback();
+        }
+
+        function unallocateTechItem(itemId, currentLayer) {
+            const list = userGameAllocation[currentLayer];
+            const itemIdx = list.findIndex(i => i.id === itemId);
+            if (itemIdx === -1) return;
+
+            const item = list[itemIdx];
+            list.splice(itemIdx, 1);
+            unallocatedTechItems.push(item);
+
+            renderWebGameBoards();
+            hideGameFeedback();
+        }
+
+        function hideGameFeedback() {
+            const feedback = document.getElementById('gameFeedbackBlock');
+            feedback.className = "hidden mt-6 p-4 rounded-xl border text-sm font-semibold transition-all";
+        }
+
+        function checkWebGameScore() {
+            // Check if all items are sorted first
+            if (unallocatedTechItems.length > 0) {
+                const feedback = document.getElementById('gameFeedbackBlock');
+                feedback.className = "mt-6 p-4 rounded-xl border text-sm font-semibold text-rose-800 bg-rose-100 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900 transition-all duration-300";
+                feedback.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-lg text-rose-500 mt-0.5 animate-bounce"></i>
+                        <div>
+                            <span class="block font-bold">จัดเรียงเทคโนโลยีไม่ครบถ้วน!</span>
+                            <span class="text-xs font-normal block mt-1">กรุณากดจัดส่งเทคโนโลยีทุกตัวเข้าสู่กลุ่มบอร์ด (Frontend / Backend / Database) ก่อนประเมินตรวจสอบผลลัพธ์ครับ</span>
+                        </div>
+                    </div>
+                `;
+                feedback.classList.remove('hidden');
+                return;
+            }
+
+            // Evaluate correct counts
+            let allCorrect = true;
+            let feedbackDetails = [];
+
+            const boards = ['frontend', 'backend', 'database'];
+            boards.forEach(board => {
+                userGameAllocation[board].forEach(item => {
+                    if (item.category !== board) {
+                        allCorrect = false;
+                        feedbackDetails.push(`"${item.name}" ไม่ได้อยู่ในชั้น ${board}`);
+                    }
+                });
+            });
+
+            const feedback = document.getElementById('gameFeedbackBlock');
+            feedback.classList.remove('hidden');
+
+            if (allCorrect) {
+                feedback.className = "mt-6 p-4 rounded-xl border text-sm font-semibold text-emerald-800 bg-emerald-100 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800 transition-all duration-300";
+                feedback.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-check text-lg text-emerald-500 mt-0.5"></i>
+                        <div>
+                            <span class="block font-bold">ยอดเยี่ยมมาก! คุณจำแนกเลเยอร์เทคโนโลยีได้ถูกต้องร้อยเปอร์เซ็นต์ 🎉</span>
+                            <span class="text-xs font-normal block mt-1">ความเข้าใจนี้เป็นแผนที่นำทางการก้าวไปสู่อาชีพ Fullstack Developer อย่างแข็งแกร่ง</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                feedback.className = "mt-6 p-4 rounded-xl border text-sm font-semibold text-rose-800 bg-rose-100 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900 transition-all duration-300";
+                feedback.innerHTML = `
+                    <div class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-circle-xmark text-lg text-rose-500 mt-0.5"></i>
+                        <div>
+                            <span class="block font-bold">ยังมีตำแหน่งการระบุเทคโนโลยีคลาดเคลื่อนเล็กน้อย 😅</span>
+                            <span class="text-xs font-normal block mt-1">ลองลากดึงการ์ดเทคโนโลยีบางส่วนที่ใส่สลับกลุ่มย้อนกลับมา แล้วจัดวางเรียงลองสลับตรวจผลดูอีกรอบครับ!</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetWebGame() {
+            unallocatedTechItems = [...gameItems];
+            userGameAllocation = {
+                frontend: [],
+                backend: [],
+                database: []
+            };
+            shuffleUnallocated();
+            renderWebGameBoards();
+            hideGameFeedback();
+        }
+
+        // --- 5. Live Playground Sandbox Compiler ---
+        function compileWebPlayground() {
+            const rawCode = document.getElementById('webCodeArea').value;
+            const iframe = document.getElementById('webPlaygroundIframe');
+            
+            // Build sandbox source wrapping inside live CDN for CSS Tailwind styles
+            const compiledDocument = `
+                <!DOCTYPE html>
+                <html lang="th">
+                <head>
+                    <meta charset="UTF-8">
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <style>
+                        body { margin: 0; padding: 0; min-height: 100vh; font-family: system-ui, sans-serif; }
+                    </style>
+                </head>
+                <body>
+                    ${rawCode}
+                </body>
+                </html>
+            `;
+            
+            // ป้องกันข้อผิดพลาดด้านความปลอดภัย (SecurityError) ด้วยการกำหนดค่า srcdoc โดยตรงแทนการเข้าถึง contentDocument ของ Sandbox
+            iframe.srcdoc = compiledDocument;
+        }
+
+        // --- 6. Web Pathfinder / Stack Recommender Logic ---
+        const pathfinderDB = {
+            "landing-page-no-background": {
+                group: "No-Code Modern Web Designer",
+                frontend: "Framer / Webflow",
+                frontendDesc: "บริการสร้างสรรค์เว็บสำเร็จรูปแบบลากโปรเซสแสดงผล สวยงาม แอนิเมชันไหลลื่น โดยไม่ต้องเขียนโปรแกรมสักบรรทัด",
+                backend: "Built-in CDN Systems",
+                backendDesc: "การพึ่งพาขอบเขตเก็บไฟล์คอนสแตนท์ของเว็บฟรอนต์เอนด์ ไม่ซับซ้อน ปล่อยตัวเซ็ตระบบเสถียรทันตา",
+                database: "No Database needed",
+                databaseDesc: "เนื่องจากเป็นข้อมูลนำเสนอเชิงธุรกิจทั่วไป จึงใช้การฝังข้อมูลบทความลงในตัวโค้ดของหน้าจอได้เลย",
+                tip: "หากต้องการทำเว็บโปรโมตธุรกิจส่วนตัวอย่างรวดเร็ว โดยไม่มีพื้นฐานเลย สแต็กนี้จะให้ประสิทธิภาพดีที่สุด"
+            },
+            "landing-page-basic-html-js": {
+                group: "Semantic Web Developer",
+                frontend: "HTML5 / Tailwind CSS / Vanilla JS",
+                frontendDesc: "การเขียนแผ่นเอกสารโดยตรงและจัดแต่งหน้าจอด้วยโค้ด Tailwind CSS เพื่อการปรับขนาดเว็บบอร์ดที่เบาบางและโหลดรวดเร็วสูง",
+                backend: "Static Hosting Server",
+                backendDesc: "การนำไฟล์ฟรอนต์เอนด์เพียวๆ ไปฝากไว้กับ Serverless Static Hosting รวดเร็ว ปลอดภัยสูงสุด",
+                database: "LocalStorage / Google Sheets API",
+                databaseDesc: "ใช้หน่วยเก็บข้อมูลในเครื่องหรือเรียกใช้ชีตของกูเกิลเป็นดาต้าเบสเล็กๆ ประหยัดงบค่าบำรุงรักษา",
+                tip: "นี่คือสเต็ปการเริ่มต้นที่ดีที่สุดในการเข้าใจกลไก Core DOM และการเขียนฟังก์ชันด้วยภาษาจาวาสคริปต์พื้นฐาน"
+            },
+            "landing-page-ready-for-framework": {
+                group: "Jamstack Web Specialist",
+                frontend: "Astro / Next.js",
+                frontendDesc: "เฟรมเวิร์กสายพันธุ์ความเร็วสูงที่สุด ออกแบบมารับประกัน SEO และประมวลผล Static Generation ชัดเจนแจ่มแจ้ง",
+                backend: "Headless CMS (Sanity / Strapi)",
+                backendDesc: "ระบบเขียนบทความหลังบ้านเพื่อดึงเนื้อหาข้อมูลมาป้อนให้ Astro หรือ React ผ่านคำสั่ง GraphQL/REST APIs",
+                database: "PostgreSQL / Firebase Store",
+                databaseDesc: "ใช้งานฐานข้อมูลประสิทธิภาพสูงที่เชื่อมพอร์ตเข้าหาระบบ Cloud CMS ได้อัตโนมัติ",
+                tip: "สแต็กสายโมเดิร์นแบบนี้เป็นมาตรฐานสากลของสตาร์ทอัพระดับนานาชาติ ช่วยเพิ่มคะแนนการทำหน้าเพจโหลดเร็ว 100%"
+            },
+            "ecommerce-app-no-background": {
+                group: "E-Commerce Low-Code Creator",
+                frontend: "Shopify Custom Templates / Glide",
+                frontendDesc: "โครงสร้างหน้าจอและแอปแสดงตะกร้าสินค้าสำเร็จรูปที่ได้รับการพัฒนาขัดเกลามาเพื่อระบบซื้อขายสมบูรณ์แบบ",
+                backend: "Shopify Engine Backend",
+                backendDesc: "ระบบคำนวณภาษี บิลชำระเงิน และบริการจัดการส่งต่อคลังสินค้าในตัว โดยไม่ต้องเขียนลอจิก API เอง",
+                database: "Shopify Hosted DB",
+                databaseDesc: "จัดเก็บระบบสมาชิก บัญชีรายชื่อผู้ใช้ และข้อมูลตารางสินค้าอย่างแม่นยำบนคลาวด์ Shopify",
+                tip: "เหมาะมากสำหรับการริเริ่มทำธุรกิจซื้อขายออนไลน์ด้วยงบและแรงงานจำกัด โดยเน้นความเสถียรทางการโอนเงินเป็นหัวใจสำคัญ"
+            },
+            "ecommerce-app-basic-html-js": {
+                group: "BaaS Integration Developer",
+                frontend: "React JS + Tailwind CSS",
+                frontendDesc: "ใช้คอมโพเนนต์ย่อยของ React สร้างหน้าร้านสินค้าเพื่อให้ตะกร้าคำสั่งซื้อเปลี่ยนแปลงสดชื่นโดยหน้าจอไม่ต้อง Refresh",
+                backend: "Supabase / Firebase Auth & APIs",
+                backendDesc: "ใช้โซลูชันบริการหลังบ้านพร้อมใช้งาน จัดการฟังก์ชันสิทธิ์สมาชิกและความปลอดภัยของธุรกรรมได้ฉับไว",
+                database: "PostgreSQL (Supabase)",
+                databaseDesc: "ฐานข้อมูลจัดทำคลังข้อมูลสินค้าแบบตาราง สัมพันธ์ข้อมูลราคากับปริมาณสินค้าได้เป็นอย่างดี",
+                tip: "กระโดดเข้ามาสู่วงการโมเดิร์นเว็บด้วย React ร่วมกับการต่อท่อ API หลังบ้านพร้อมใช้งาน เหมาะสมกับระบบแอปขนาดกลาง"
+            },
+            "ecommerce-app-ready-for-framework": {
+                group: "Fullstack Enterprise Engineer",
+                frontend: "Next.js (App Router)",
+                frontendDesc: "เฟรมเวิร์กหลักสูตรวิศวกรรมสากล รองรับทั้งการเรนเดอร์เซิร์ฟเวอร์ (SSR) และความรวดเร็วในการจัดอันดับสินค้า",
+                backend: "Node.js (NestJS) / Python Django",
+                backendDesc: "ระบบแอปพลิเคชันหลังบ้านคอยรับมือลอจิกซับซ้อน เช่น การตัดสต็อกสินค้าชนกันขณะชำระเงิน หรือจัดการเชื่อมต่อ Gateway ธนาคาร",
+                database: "PostgreSQL with Prisma ORM",
+                databaseDesc: "ระบบฐานข้อมูลประสิทธิภาพสูงที่รับส่งเขียนคิวรีปลอดภัยด้วยการจำลอง Type-Safe ป้องกันภัย SQL Injection",
+                tip: "หากผ่านการทำสแต็กนี้ในวิชาเรียน คุณจะพร้อมก้าวสู่งานสัญญานักพัฒนาวิศวกรซอฟต์แวร์ฟูลสแต็กตามองค์กรเทคโนโลยีชั้นนำ"
+            },
+            "realtime-dashboard-no-background": {
+                group: "Dashboard No-Code integrator",
+                frontend: "Glide Apps / Notion Web Portal",
+                frontendDesc: "หน้าตารางสรุปรายงานพยากรณ์ แสดงสีสันและแผงกราฟิกจากชุดตัวเลขได้อย่างเป็นมิตรและสะอาดตา",
+                backend: "Make.com (Integromat) Webhooks",
+                backendDesc: "บริการดึงข้อมูลเชื่อมโยงลอจิกอัตโนมัติ เชื่อมโยงอุปกรณ์ส่งสัญญาณส่งตรงมายังแผ่นบันทึกข้อความ",
+                database: "Airtable / Google Sheets",
+                databaseDesc: "เก็บประวัติข้อมูลในสไตล์กระดาษคำนวณที่ดูเรียบง่าย เข้าใจกระบวนการจัดตารางเรคคอร์ด",
+                tip: "เหมาะกับการเริ่มต้นศึกษาโครงงานแนวสารสนเทศไอโอทีหรือวิทยานิพนธ์ระดับทดลองเชิงวิทยาศาสตร์"
+            },
+            "realtime-dashboard-basic-html-js": {
+                group: "Asynchronous Socket Developer",
+                frontend: "React JS + Chart.js",
+                frontendDesc: "พัฒนากราฟชนิดเส้น เส้นโค้ง แผนภูมิแท่งประเมินผลที่จะวาดใหม่ทุกครั้งเมื่อข้อมูลมีการเชื่อมต่อใหม่เข้ามา",
+                backend: "Node.js (Express) + Socket.io",
+                backendDesc: "เซ็ตติ้งบริการหลังบ้านเชื่อมข้อความผ่านโมดูลา WebSockets เพื่อเปิดท่อคอยรับส่งสตรีมข้อมูลทันตา",
+                database: "MongoDB with Redis",
+                databaseDesc: "ใช้ Redis พักชุดดาต้าความเร็วแสงที่ส่งมาถี่ๆ ไว้ในหน่วยความจำ ก่อนทยอยเก็บลงฐานข้อมูล MongoDB",
+                tip: "นี่คือการเรียนรู้ระดับแอดวานซ์ที่แสดงฝีมือทักษะการซิงโครไนซ์ข้อมูลแบบสดที่นักพัฒนาหน้าเก่าหลายคนใฝ่ฝัน"
+            },
+            "realtime-dashboard-ready-for-framework": {
+                group: "High-Concurrency IoT Architect",
+                frontend: "Next.js (TypeScript) with Tailwind",
+                frontendDesc: "การเขียนสกรีนแดชบอร์ดระดับอุตสาหกรรม ควบคุมดูแลสถานะ State Management ได้อย่างแน่นหนาและไม่เกิดหน่วยความจำรั่วไหล",
+                backend: "Go Lang APIs / Elixir (Phoenix)",
+                backendDesc: "ภาษาประมวลผลความเร็วระดับเสี้ยววินาที รองรับอุปกรณ์ส่งสัญญาณหมื่นๆ ตัวประโคมข้อมูลเข้าเซิร์ฟเวอร์พร้อมกันได้ชิลๆ",
+                database: "TimescaleDB / InfluxDB",
+                databaseDesc: "ฐานข้อมูลประสิทธิภาพพิเศษ ออกแบบมาเพื่อเน้นจัดเก็บข้อมูลประทับเวลา (Time-Series) เพื่อประมวลผลสถิติกราฟประวัติศาสตร์",
+                tip: "เป็นโครงสร้าง Stack เทคโนโลยีขั้นแอดวานซ์ระดับ Enterprise เหมาะกับระบบติดตามความปลอดภัย ท่องเที่ยว ขนส่งมวลชน หรือโรงพยาบาลอัจฉริยะ"
+            }
+        };
+
+        function calculateWebStack() {
+            const projType = document.getElementById('webProjSelect').value;
+            const exp = document.getElementById('studentExperience').value;
+            const key = `${projType}-${exp}`;
+            const result = pathfinderDB[key];
+
+            if (result) {
+                document.getElementById('recWebGroup').innerText = `ชุดที่เหมาะกับคุณ: ${result.group}`;
+                document.getElementById('recWebFrontend').innerText = result.frontend;
+                document.getElementById('recWebFrontendDesc').innerText = result.frontendDesc;
+                document.getElementById('recWebBackend').innerText = result.backend;
+                document.getElementById('recWebBackendDesc').innerText = result.backendDesc;
+                document.getElementById('recWebDatabase').innerText = result.database;
+                document.getElementById('recWebDatabaseDesc').innerText = result.databaseDesc;
+                document.getElementById('recWebTip').innerText = result.tip;
+
+                const resBox = document.getElementById('pathfinderResult');
+                resBox.classList.remove('hidden');
+                resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // --- 7. Interactive Quiz Game Logic ---
+        const quizList = [
+            {
+                question: "1. โปรโตคอล HTTP ส่งรหัสตอบกลับสถานะ (Status Code) หมายเลขใดกลับมาหาเบราว์เซอร์ เพื่อแจ้งว่า 'ไม่พบเอกสารหรือหน้านี้บนเซิร์ฟเวอร์ (Not Found)'?",
+                choices: [
+                    "ก. Status Code 200",
+                    "ข. Status Code 404",
+                    "ค. Status Code 500"
+                ],
+                correct: 1,
+                explain: "โค้ดรหัส 404 บ่งบอกว่าที่อยู่ URL ที่ส่งรีเควสไปหาเซิร์ฟเวอร์ไม่มีหน้าเอกสารนั้นอยู่จริง (200 คือ สำเร็จ, 500 คือ เซิร์ฟเวอร์ภายในขัดข้อง)"
+            },
+            {
+                question: "2. คำว่า DOM ในโลกของวิศวกรรมและการพัฒนาเว็บไซต์ ย่อมาจากคำเต็มว่าอะไร?",
+                choices: [
+                    "ก. Document Object Model",
+                    "ข. Database Operational Management",
+                    "ค. Digital Original Markup"
+                ],
+                correct: 0,
+                explain: "DOM ย่อมาจาก Document Object Model เป็นโครงสร้างแผนผังต้นไม้ (Tree structure) ที่บราวน์เซอร์สร้างขึ้นมาแทนองค์ประกอบหน้าต่างเพจ เพื่อให้โปรแกรมภาษา JavaScript เข้าไปปรับแก้ไขข้อความหรือสีสันได้สดๆ"
+            },
+            {
+                question: "3. หากนักศึกษาต้องการสร้างหน้าโครงสร้างตารางข้อมูลที่มีแถวและคอลัมน์ซับซ้อนในระบบ CSS (การจัดวางโครงสองมิติ) เทคโนโลยีเลย์เอาต์ใดตอบโจทย์ดีที่สุด?",
+                choices: [
+                    "ก. CSS Positioning (Absolute)",
+                    "ข. CSS Flexbox Layout",
+                    "ค. CSS Grid Layout"
+                ],
+                correct: 2,
+                explain: "CSS Grid ออกแบบมาสำหรับเลย์เอาต์โครงสร้างแบบ 2 มิติ (ทั้งแถวและคอลัมน์พร้อมกัน) ในขณะที่ Flexbox จะเหมาะสมที่สุดสำหรับเค้าโครงแบบ 1 มิติ (ทิศทางเดียวเป็นแนวแถวเดี่ยวหรือคอลัมน์เดี่ยว)"
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let scoreQuizCount = 0;
+        let isAnswered = false;
+
+        function loadQuestionBlock() {
+            const item = quizList[currentQuizIdx];
+            document.getElementById('quizCounterLabel').innerText = `ข้อที่ ${currentQuizIdx + 1} จากทั้งหมด ${quizList.length}`;
+            document.getElementById('quizScoreLabel').innerText = `คะแนนปัจจุบัน: ${scoreQuizCount}`;
+            document.getElementById('quizQuestionText').innerText = item.question;
+
+            const box = document.getElementById('quizChoicesBox');
+            box.innerHTML = "";
+            isAnswered = false;
+
+            item.choices.forEach((choice, index) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-500 dark:hover:border-emerald-400 hover:bg-emerald-50/10 transition-all font-medium text-xs sm:text-sm flex items-center justify-between";
+                btn.onclick = () => onSelectChoice(index, btn);
+                btn.innerHTML = `<span>${choice}</span><i class="fa-regular fa-circle text-slate-400 shrink-0 ml-2"></i>`;
+                box.appendChild(btn);
+            });
+
+            // Reset alerts
+            document.getElementById('quizAnswerAlert').className = "hidden mt-6 p-4 rounded-xl text-sm font-semibold transition-all";
+            const nextBtn = document.getElementById('quizNextBtn');
+            nextBtn.disabled = true;
+            nextBtn.className = "px-6 py-3 bg-slate-300 dark:bg-slate-700 text-slate-500 dark:text-slate-400 cursor-not-allowed font-bold rounded-xl transition-all flex items-center gap-2";
+        }
+
+        function onSelectChoice(index, btnSelected) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const item = quizList[currentQuizIdx];
+            const alertDiv = document.getElementById('quizAnswerAlert');
+            const nextBtn = document.getElementById('quizNextBtn');
+            const allOptionBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allOptionBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-emerald-500', 'dark:hover:border-emerald-400', 'hover:bg-emerald-50/10');
+                b.classList.add('cursor-default');
+            });
+
+            if (index === item.correct) {
+                scoreQuizCount++;
+                btnSelected.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btnSelected.classList.add('border-emerald-500', 'bg-emerald-50/20', 'dark:bg-emerald-950/25');
+                btnSelected.querySelector('i').className = "fa-solid fa-circle-check text-emerald-500";
+                
+                alertDiv.innerText = `ตอบถูกหลักการ! 🎉 ${item.explain}`;
+                alertDiv.className = "mt-6 p-4 rounded-xl text-sm font-semibold text-emerald-800 bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-900";
+            } else {
+                btnSelected.classList.remove('border-slate-200', 'dark:border-slate-700');
+                btnSelected.classList.add('border-rose-500', 'bg-rose-50/20', 'dark:bg-rose-950/25');
+                btnSelected.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-500";
+
+                // Highlight correct answer
+                allOptionBtns[item.correct].classList.remove('border-slate-200', 'dark:border-slate-700');
+                allOptionBtns[item.correct].classList.add('border-emerald-500', 'bg-emerald-50/10', 'dark:bg-emerald-950/15');
+                allOptionBtns[item.correct].querySelector('i').className = "fa-solid fa-circle-check text-emerald-500";
+
+                alertDiv.innerText = `ยังไม่ถูกต้องครับ 😅 คำตอบที่ถูกต้องคือ ข้อ ${item.correct === 0 ? 'ก.' : item.correct === 1 ? 'ข.' : 'ค.'} : ${item.explain}`;
+                alertDiv.className = "mt-6 p-4 rounded-xl text-sm font-semibold text-rose-800 bg-rose-100 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-300 dark:border-rose-900";
+            }
+
+            alertDiv.classList.remove('hidden');
+            document.getElementById('quizScoreLabel').innerText = `คะแนนสะสม: ${scoreQuizCount}`;
+
+            nextBtn.disabled = false;
+            nextBtn.className = "px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl transition-all cursor-pointer flex items-center gap-2 transform active:scale-95";
+        }
+
+        function onNextQuestion() {
+            if (currentQuizIdx < quizList.length - 1) {
+                currentQuizIdx++;
+                loadQuestionBlock();
+            } else {
+                // Completed
+                document.getElementById('quizWorkspace').classList.add('hidden');
+                document.getElementById('quizCompletionScreen').classList.remove('hidden');
+                
+                document.getElementById('finalScoreLabel').innerText = `${scoreQuizCount} / ${quizList.length} คะแนน`;
+                const finalMsg = document.getElementById('finalScoreMessage');
+                
+                if (scoreQuizCount === 3) {
+                    finalMsg.innerText = "ยอดเยี่ยมมาก! ความคุ้นชินเชิงสัญลักษณ์ทฤษฎีเว็บของคุณสมบูรณ์แบบมาก พร้อมก้าวไปสู่ห้องปฏิบัติการขั้นยากได้อย่างสบายใจ";
+                } else if (scoreQuizCount === 2) {
+                    finalMsg.innerText = "ผ่านเกณฑ์เป็นอย่างดี! เข้าใจประเด็นสำคัญของ DOM และเครือข่ายแล้ว แนะนำให้ทบทวนความแตกต่างในระบบโครงของ CSS เพิ่มอีกนิดจะยอดเยี่ยมยิ่งขึ้น";
+                } else {
+                    finalMsg.innerText = "ทบทวนอีกสักนิดเป็นเรื่องดี! บทวิเคราะห์เหล่านี้จะช่วยตอกย้ำให้การทำคะแนนในรอบหน้าดียิ่งขึ้น แนะนำให้ย้อนอ่านเนื้อหาแถบ 4 เลเยอร์ด้านบนดูครับ";
+                }
+            }
+        }
+
+        function resetWebQuiz() {
+            currentQuizIdx = 0;
+            scoreQuizCount = 0;
+            document.getElementById('quizCompletionScreen').classList.add('hidden');
+            document.getElementById('quizWorkspace').classList.remove('hidden');
+            loadQuestionBlock();
+        }
+
+        // --- 8. Project Consultation Scheduler (LocalStorage) ---
+        function renderAppointments() {
+            const list = JSON.parse(localStorage.getItem('webdev_bookings')) || [];
+            const wrapper = document.getElementById('bookingsListWrapper');
+            const emptyMsg = document.getElementById('noBookingsMsg');
+
+            if (list.length === 0) {
+                wrapper.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            wrapper.classList.remove('hidden');
+            wrapper.innerHTML = "";
+
+            list.forEach((booking, index) => {
+                const card = document.createElement('div');
+                card.className = "p-4 bg-white dark:bg-slate-700 rounded-2xl border border-slate-200 dark:border-slate-600 shadow-sm flex items-start justify-between gap-4";
+                card.innerHTML = `
+                    <div class="space-y-1.5 flex-grow">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${escapeSafeHTML(booking.name)}</h4>
+                            <span class="px-2 py-0.5 bg-emerald-50 text-[10px] font-bold text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-full">${escapeSafeHTML(booking.time)}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">อีเมลติดต่อ: ${escapeSafeHTML(booking.email)}</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-normal"><strong class="font-semibold text-emerald-600 dark:text-emerald-400">หัวข้อ:</strong> ${escapeSafeHTML(booking.topic)}</p>
+                        <span class="text-[10px] text-slate-400 dark:text-slate-500 block font-bold pt-1"><i class="fa-regular fa-calendar"></i> วันที่ขอนัด: ${escapeSafeHTML(booking.date)}</span>
+                    </div>
+                    <button onclick="cancelSession(${index})" class="p-2 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors" title="ลบคิวจองนี้">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                `;
+                wrapper.appendChild(card);
+            });
+        }
+
+        function onBookSession(e) {
+            e.preventDefault();
+            const name = document.getElementById('stuName').value.trim();
+            const email = document.getElementById('stuEmail').value.trim();
+            const date = document.getElementById('stuDate').value;
+            const time = document.getElementById('stuTime').value;
+            const topic = document.getElementById('stuTopic').value.trim();
+
+            if (!name || !email || !date || !time || !topic) return;
+
+            const newBooking = { name, email, date, time, topic };
+            const list = JSON.parse(localStorage.getItem('webdev_bookings')) || [];
+            
+            list.push(newBooking);
+            localStorage.setItem('webdev_bookings', JSON.stringify(list));
+            
+            // Reset fields
+            document.getElementById('schedulerForm').reset();
+            // Re-render
+            renderAppointments();
+        }
+
+        function cancelSession(index) {
+            const list = JSON.parse(localStorage.getItem('webdev_bookings')) || [];
+            list.splice(index, 1);
+            localStorage.setItem('webdev_bookings', JSON.stringify(list));
+            renderAppointments();
+        }
+
+        function escapeSafeHTML(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        // --- 9. Window Load & Initialize Events ---
+        window.onload = function() {
+            // Shuffle and render technological categorization game
+            shuffleUnallocated();
+            renderWebGameBoards();
+            
+            // Compile playground default contents
+            compileWebPlayground();
+            
+            // Load interactive quiz
+            loadQuestionBlock();
+            
+            // Load scheduler bookings list
+            renderAppointments();
+            
+            // Set date scheduler default limit to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('stuDate').value = tomorrow.toISOString().split('T')[0];
+        };
+    </script>
+</body>
+</html>
